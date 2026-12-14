@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090e1d" />
+  <meta name="description" content="Get clear, actionable AI feedback on your resume with the Gemini-powered Resume Analyzer." />
+  <title>ResumeIQ — AI Resume Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="ResumeIQ home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3.8h7l4 4V20H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M14 4v4h4M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>resume<span class="brand-accent">IQ</span></span></a>
+    <nav><a href="#how-it-works">How it works</a><a href="#analyzer">Analyzer</a></nav>
+    <div class="top-pill"><span class="live-dot"></span> Gemini AI powered</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="sparkle">✦</span> YOUR CAREER, WITH CLARITY</div>
+        <h1>Make your resume<br/>work <span>smarter.</span></h1>
+        <p class="hero-lead">Get a clearer picture of what’s working, what’s missing, and how to make your next application stronger.</p>
+        <div class="hero-points"><span><i>✓</i> ATS-focused review</span><span><i>✓</i> Actionable suggestions</span><span><i>✓</i> Powered by Gemini</span></div>
+        <a class="hero-cta" href="#analyzer">Analyze my resume <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Resume analysis score illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="floating-tag tag-top"><span class="tag-icon">✦</span><span><b>Smart insights</b><small>Made for your next move</small></span></div>
+        <div class="resume-sheet"><div class="sheet-head"><div class="avatar">TF</div><div><b>YOUR RESUME</b><small>Professional profile</small></div><span class="sheet-check">✓</span></div><div class="sheet-line wide"></div><div class="sheet-line mid"></div><div class="sheet-section">EXPERIENCE</div><div class="sheet-line wide"></div><div class="sheet-line short"></div><div class="sheet-line mid"></div><div class="sheet-section">SKILLS</div><div class="skill-row"><i></i><i></i><i></i><i></i></div><div class="sheet-line wide"></div><div class="sheet-line short"></div></div>
+        <div class="score-float"><div class="score-ring"><div><strong>86</strong><small>/ 100</small></div></div><div><b>Resume score</b><small>Strong foundation</small></div><span class="trend">↗</span></div>
+        <div class="floating-tag tag-bottom"><span class="check-bubble">✓</span><span><b>Room to grow</b><small>Personalized feedback</small></span></div>
+      </div>
+    </section>
+
+    <section class="analyzer-section" id="analyzer">
+      <div class="section-heading"><div><div class="eyebrow">THE RESUME CHECKUP</div><h2>Let’s make your next move count.</h2><p>Upload your resume and tell us what role you’re aiming for.</p></div><div class="step-indicator"><span>01</span><i></i><span>02</span><i></i><span>03</span></div></div>
+      <div class="workspace">
+        <div class="upload-panel panel">
+          <div class="panel-title"><span class="number-icon">01</span><div><h3>Upload your resume</h3><p>Start with your latest version</p></div></div>
+          <label class="dropzone" id="dropzone" for="resumeFile"><input id="resumeFile" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden/><span class="upload-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 15.5v3A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Drop your resume here</b><span class="drop-sub">or <em>browse files</em> to upload</span><span class="file-types">PDF, DOCX or TXT · Max 5 MB</span></label>
+          <div class="file-selected" id="fileSelected"><span class="file-badge">PDF</span><div class="file-meta"><b id="fileName">resume.pdf</b><small id="fileSize">Ready to analyze</small></div><button id="removeFile" class="remove-file" aria-label="Remove file">×</button></div>
+          <div class="form-fields"><label for="targetRole">Target job role <span>OPTIONAL</span></label><input id="targetRole" type="text" maxlength="120" placeholder="e.g. Junior DevOps Engineer"/><label for="experienceLevel">Experience level</label><select id="experienceLevel"><option value="Student / Fresher">Student / Fresher</option><option value="0–2 years">0–2 years</option><option value="2–5 years">2–5 years</option><option value="5+ years">5+ years</option></select></div>
+          <button id="analyzeBtn" class="analyze-btn" disabled><span>Analyze my resume</span><span>↗</span></button><p class="privacy-note"><span>◇</span> Your resume is processed for this analysis and is not stored by this app.</p>
+          <div class="error-message" id="errorMessage" role="alert"></div>
+        </div>
+        <div class="right-column">
+          <div class="expect-panel panel"><div class="panel-title"><span class="number-icon muted">02</span><div><h3>What you’ll get</h3><p>A useful review, not just a number</p></div></div><div class="benefit-list"><div class="benefit"><span class="benefit-icon violet">◈</span><div><b>Resume score</b><small>A quick snapshot of your resume’s overall strength.</small></div></div><div class="benefit"><span class="benefit-icon mint">⌁</span><div><b>Strengths & improvements</b><small>Clear feedback on what to keep and what to refine.</small></div></div><div class="benefit"><span class="benefit-icon peach">⌕</span><div><b>ATS keyword check</b><small>See relevant keywords present and potentially missing.</small></div></div><div class="benefit"><span class="benefit-icon blue">✧</span><div><b>Better bullet points</b><small>Practical examples to make your experience clearer.</small></div></div></div></div>
+          <div class="tip-panel"><span class="tip-star">✦</span><div><b>A little tip</b><p>For the most relevant feedback, add the job title you’re applying for. Your analysis can then focus on that role.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section hidden" id="results">
+      <div class="results-top"><div><div class="eyebrow">YOUR PERSONALIZED REVIEW</div><h2>Your resume, decoded.</h2><p id="resultFileName">Analysis complete</p></div><button id="printBtn" class="outline-btn">↓ Save report / Print</button></div>
+      <div class="results-grid"><div class="result-card score-card"><div class="card-label">OVERALL RESUME SCORE</div><div class="big-score-wrap"><div class="big-score-ring" id="bigScoreRing"><div><strong id="overallScore">—</strong><small>/ 100</small></div></div><div><h3 id="scoreLabel">Analysis ready</h3><p id="scoreSummary">Your resume feedback will appear here.</p></div></div><div class="role-fit"><span>ROLE FIT</span><p id="roleFit">—</p></div></div><div class="result-card"><div class="card-label">SECTION BREAKDOWN</div><div id="sectionScores" class="section-scores"></div></div></div>
+      <div class="results-grid equal"><div class="result-card"><div class="card-heading"><span class="mini-icon mint">✓</span><h3>What’s working</h3></div><ul id="strengthsList" class="insight-list"></ul></div><div class="result-card"><div class="card-heading"><span class="mini-icon peach">↗</span><h3>Room to improve</h3></div><div id="improvementsList" class="improvement-list"></div></div></div>
+      <div class="results-grid equal"><div class="result-card"><div class="card-heading"><span class="mini-icon violet">⌕</span><h3>ATS keyword check</h3></div><div class="keyword-group"><b>Found in your resume</b><div id="presentKeywords" class="chips"></div></div><div class="keyword-group"><b>Consider adding (if relevant)</b><div id="missingKeywords" class="chips muted-chips"></div></div></div><div class="result-card"><div class="card-heading"><span class="mini-icon blue">✧</span><h3>Stronger bullet points</h3></div><div id="rewritesList" class="rewrite-list"></div></div></div>
+      <div class="result-card next-steps-card"><div class="card-heading"><span class="mini-icon mint">→</span><h3>Your next steps</h3></div><ol id="nextStepsList" class="next-steps-list"></ol></div>
+      <p class="disclaimer">AI-generated guidance is a starting point, not a hiring prediction. Review every suggestion and keep your resume accurate to your real experience.</p>
+    </section>
+
+    <section class="how-section" id="how-it-works"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Three steps. More clarity.</h2><div class="how-grid"><div class="how-card"><span>01</span><div class="how-icon">↑</div><h3>Upload</h3><p>Add your resume as a PDF, DOCX, or TXT file.</p></div><div class="how-card"><span>02</span><div class="how-icon">✦</div><h3>Analyze</h3><p>Gemini reviews your content against your target role.</p></div><div class="how-card"><span>03</span><div class="how-icon">↗</div><h3>Improve</h3><p>Use clear feedback to make your next draft stronger.</p></div></div></section>
+  </main>
+  <footer><a class="brand" href="#top"><span class="brand-mark small-mark">✦</span><span>resume<span class="brand-accent">IQ</span></span></a><span>Built for better career moves.</span><span>AI Resume Analyzer · SIP Assignment 2</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
