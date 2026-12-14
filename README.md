@@ -146,14 +146,6 @@ Do not upload your local `.env` file. Add the key securely through the hosting d
 - The resume score is only guidance. It is not a promise of getting an interview or a job.
 - Read AI suggestions carefully. Only use skills, achievements, dates, and numbers that are true for you.
 - Gemini API usage may be subject to Google's limits and terms.
-
-## SIP assignment submission checklist
-
-- [ ] Push the project to GitHub and copy the repository link.
-- [ ] Deploy the app and copy the live website link.
-- [ ] Take 2–3 screenshots showing the working application and its analysis results.
-- [ ] Test at least one PDF and one DOCX resume before submission.
-
 ---
 
 **Made for learning and demonstrating how AI can help improve a resume.**
